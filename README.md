@@ -5,6 +5,8 @@
 
 <p align="center">An original, offline TV screensaver where smooth matte snakes find food, grow and begin new rounds.</p>
 
+<p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
+
 <p align="center">
   <a href="https://github.com/jeremykenedy/nibbles-hd/releases"><img src="https://img.shields.io/github/downloads/jeremykenedy/nibbles-hd/total" alt="Release downloads"></a>
   <a href="https://github.com/jeremykenedy/nibbles-hd/releases/latest"><img src="https://img.shields.io/github/v/release/jeremykenedy/nibbles-hd" alt="Latest release"></a>
