@@ -8,20 +8,20 @@
 | Dream | `com.jeremykenedy.nibbleshd/.NibblesDreamService` |
 | Full Dream | `com.jeremykenedy.nibbleshd/com.jeremykenedy.nibbleshd.NibblesDreamService` |
 | Settings / Preview | `.SettingsActivity` / `.PreviewActivity` in the same package |
-| Version | 1.0.0, code 3 |
+| Version | 1.1.0, code 4 |
 | Minimum / target SDK | 23 / 36 |
-| Release | `v1.0.0` |
-| APK | `https://github.com/jeremykenedy/nibbles-hd/releases/download/v1.0.0/nibbles-hd.apk` |
+| Release | `v1.1.0` |
+| APK | `https://github.com/jeremykenedy/nibbles-hd/releases/download/v1.1.0/nibbles-hd.apk` |
 | Checksum | Same URL plus `.sha256` |
-| APK bytes / SHA-256 | 41727 / `c49bc22e5cbf5067da4bbcb1cd63140d31b0a49a83f6826e111986ee4b7d7971` |
+| APK bytes / SHA-256 | 45823 / `706f36d98cec01114de6cd46489a8a32cf286fd7b42e11a6eff8d9d33ade5d1c` |
 | Signer SHA-256 | `cdf8f4f4fd70dbb133fe8b05b6ab165eb3e98b033ddcb7d305cf0d84d874bc75` |
 | Native preview | `res/drawable-nodpi/screensaver_preview.jpg`, 384x216 |
-| Preview SHA-256 | `99c65890a75fe6404d95f198be309811be60d995d3249ad735ea3035356fef59` |
+| Preview SHA-256 | `4f221c7b91b4735aa974970d3f1e815a875d8c77eef775a639006eae07acbf2a` |
 | License | Apache-2.0 with bundled offline NOTICE |
 | Schema | `content://com.jeremykenedy.nibbleshd.settings/schema` |
 | Values | `content://com.jeremykenedy.nibbleshd.settings/settings` |
 
-The [configuration guide](configuration.md) defines all eight keys/defaults, validation and local provider access. The [device matrix and limits](verification.md) distinguish the physical native HD/normal idle result from emulator Preview and untested models. [Preview provenance](../art/screenshots/provenance.json) records the actual capture and resize, with source/runtime equivalence.
+The [configuration guide](configuration.md) defines all sixteen keys/defaults, validation and local provider access. The [device matrix and limits](verification.md) distinguish the physical native HD/normal idle result from emulator Preview and untested models. [Preview provenance](../art/screenshots/provenance.json) records the actual capture and resize, with source/runtime equivalence.
 
 ## Toolkit registration
 
@@ -35,7 +35,7 @@ Add one entry to the current `src/screensaver-registry.js`, preserving all other
   dreamComponent: 'com.jeremykenedy.nibbleshd/.NibblesDreamService',
   repo: 'jeremykenedy/nibbles-hd',
   asset: 'nibbles-hd.apk',
-  blurb: 'Autonomous matte snakes find food, grow and begin fresh rounds.',
+  blurb: 'Autonomous snakes progress through twelve stages with configurable rules and materials.',
 }
 ```
 

@@ -3,7 +3,7 @@
   <a href="https://github.com/jeremykenedy/nibbles-hd#gh-dark-mode-only"><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="art/banner-mobile-still-dark.0892c8d55a67.svg"><source media="(prefers-reduced-motion: reduce)" srcset="art/banner-still-dark.a1bcb59c8043.svg"><source media="(max-width: 600px)" srcset="art/banner-mobile-dark.733ff37692cc.svg"><img src="art/banner-dark.e3a5e7e2b092.svg#gh-dark-mode-only" alt="Nibbles HD: autonomous snake, offline, no tracking or analytics" width="800"></picture></a>
 </p>
 
-<p align="center">An original, offline TV screensaver where smooth matte snakes find food, grow and begin new rounds.</p>
+<p align="center">An original, offline TV screensaver where snakes find food, grow and progress through twelve stages.</p>
 
 <p align="center"><strong><a href="https://github.com/jeremykenedy/fire-tv-toolkit#desktop-app">Install with Fire TV Toolkit</a></strong><br>Download Toolkit for macOS, Windows or Linux, connect your TV and open <a href="https://github.com/jeremykenedy/fire-tv-toolkit/blob/main/docs/DESKTOP.md#install-all-screensavers">Screensavers</a>.</p>
 
@@ -19,7 +19,7 @@
   <a href="https://github.com/sponsors/jeremykenedy"><img src="https://img.shields.io/badge/Sponsor-GitHub-pink" alt="Sponsor on GitHub"></a>
 </p>
 
-<p align="center"><a href="docs/screenshots.md"><img src="art/screenshots/default-emulator-code3-1080p.png" alt="Two matte snakes following varied routes toward food in the final code 3 native 1080p TV emulator" width="800"></a></p>
+<p align="center"><a href="docs/screenshots.md"><img src="art/screenshots/campaign-advanced-emulator-code4-1080p.png" alt="Nibbles HD 1.1.0 on the native 1080p TV emulator with anchored snake turns and a textured board" width="800"></a></p>
 
 ## Contents
 
@@ -36,8 +36,8 @@
 | Feature | What you get | Guide |
 | --- | --- | --- |
 | Autonomous play | Food-seeking routes, real growth, collisions and fresh rounds | [Gameplay](docs/architecture.md) |
-| Native motion | Smooth turns, matte ribbons and a gently moving board, with no scene text | [Screenshots](docs/screenshots.md) |
-| Eight options | Speed, snake count, palette, stage, board scale, effects, lighting and randomization | [Configuration](docs/configuration.md) |
+| Native motion | Anchored turns, rounded reflective bodies and textured boards with raised frames | [Screenshots](docs/screenshots.md) |
+| Sixteen settings | Gameplay, stage progression, food, growth, materials, board surfaces and randomization | [Configuration](docs/configuration.md) |
 | Remote controls | D-pad settings, fullscreen preview and offline credits | [Controls](docs/configuration.md#remote-controls) |
 | Offline runtime | No ads, analytics, tracking or network access | [Privacy](docs/privacy.md) |
 
@@ -69,14 +69,14 @@ firetv-screensavers --install=nibbles-hd
 screensaver --set=nibbles-hd
 ```
 
-Run `firetv-screensavers --install=nibbles-hd` again to update. To remove it, select another saver first, then run `firetv-screensavers --uninstall=nibbles-hd --yes --force`. Removal deletes this app's local options. Toolkit and Fire TV UI open the app's native settings; they do not provide a generic editor for the eight options. [Integration details](docs/integrations.md).
+Run `firetv-screensavers --install=nibbles-hd` again to update. To remove it, select another saver first, then run `firetv-screensavers --uninstall=nibbles-hd --yes --force`. Removal deletes this app's local options. Toolkit and Fire TV UI open the app's native settings; they do not provide a generic editor for the sixteen settings. [Integration details](docs/integrations.md).
 
 ## Device verification
 
 | Target | Verified behavior | Limits |
 | --- | --- | --- |
-| Physical Amazon AFTDEC012E, Android 11/API 30, 1920x1080 | Native settings/Preview, moving gameplay, persistence, pause/recreation and ordinary five-minute idle Dream | One model; mixed pacing measurements, no thermal or reboot claim |
-| Google TV emulator, Android 14/API 34, 1920x1080 | Native Preview, D-pad controls, alternate looks and lifecycle checks | Emulator Preview does not establish vendor idle behavior |
+| 1.0.0 historical physical Amazon AFTDEC012E, Android 11/API 30, 1920x1080 | Native settings/Preview, moving gameplay, persistence, pause/recreation and ordinary five-minute idle Dream | One model; mixed pacing measurements, no thermal or reboot claim |
+| 1.1.0 Google TV emulator, Android 14/API 34, 1920x1080 | Settings, default and Weave motion, expanded schema, saved values restored, timed level progression | Physical performance and normal idle Dream were not measured for this version |
 | Other Fire TV, Android TV and Google TV devices | Not tested | Volunteers needed; [report model, OS/API, resolution and results](https://github.com/jeremykenedy/nibbles-hd/issues/new?template=bug.yml) |
 
 The renderer uses the actual native view size. Native 4K, every-device compatibility and universal 60 FPS are unverified. See [the measurements and their limits](docs/verification.md).

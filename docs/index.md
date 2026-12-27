@@ -11,4 +11,5 @@
 - [Exact developer integration contract](integration-contract.md)
 - [Troubleshooting](troubleshooting.md)
 - [Releasing](releasing.md)
+- [1.1.0 release notes](releases/v1.1.0.md)
 - [1.0.0 release notes](releases/v1.0.0.md)

@@ -8,7 +8,7 @@ Install Android Platform Tools, connect and authorize your TV with ADB, then run
 python3 install.py --serial YOUR_TV_IP:5555
 ```
 
-The installer asks before changing the TV, downloads the latest release and sibling SHA-256 file, verifies their bytes and uses `adb install -r`. HTTPS downloads are restricted to this repository's release path and GitHub's asset hosts, with byte and redirect limits. Updates retain the app's eight options and require the existing signer. An unauthorized/disconnected device, invalid download or failed ADB operation exits nonzero. Ctrl-C cancels; if ADB installation had begun, inspect the TV before retrying.
+The installer asks before changing the TV, downloads the latest release and sibling SHA-256 file, verifies their bytes and uses `adb install -r`. HTTPS downloads are restricted to this repository's release path and GitHub's asset hosts, with byte and redirect limits. Updates retain the app's settings and require the existing signer. An unauthorized/disconnected device, invalid download or failed ADB operation exits nonzero. Ctrl-C cancels; if ADB installation had begun, inspect the TV before retrying.
 
 For scripts use `--yes --serial SERIAL`. Multiple connected devices require an explicit serial in noninteractive mode. To use a locally built or separately verified APK, pass `--apk build/nibbles-hd.apk`; local bytes are trusted input and are not fetched or checked against the public release checksum. Android still enforces the installed package's signature on updates.
 
@@ -20,7 +20,7 @@ Open Nibbles HD from Apps for settings and Preview. Select Nibbles HD separately
 
 ## Update
 
-Run the installer again. It uses the latest signed release and preserves app preferences. Version 1.0.0 is the first public release; same-signer local code 1/2 candidates can update to code 3. A signature mismatch needs the matching original key, not a forced uninstall. Uninstalling would erase preferences.
+Run the installer again. It uses the latest signed release and preserves app preferences. Version 1.1.0/code 4 upgrades 1.0.0/code 3 in place with the same signer and retains all existing choices. A signature mismatch needs the matching original key, not a forced uninstall. Uninstalling would erase preferences.
 
 ## Remove
 

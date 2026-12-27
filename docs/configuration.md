@@ -11,15 +11,27 @@ Changes persist locally and apply to the next Preview or Dream instance. A runni
 | `speed` | `steady` | `relaxed`, `steady`, `brisk`, `random` |
 | `snakes` | `duet` | `solo`, `duet`, `trio`, `random` |
 | `palette` | `mineral` | `mineral`, `citrus`, `tide`, `orchid`, `random` |
-| `stage` | `random` | `open`, `islands`, `channels`, `random` |
+| `stage` | `random` | `open`, `islands`, `channels`, `crossroads`, `pillars`, `bridges`, `courtyard`, `slalom`, `gates`, `garden`, `gallery`, `weave`, `random` |
 | `board` | `standard` | `wide`, `standard`, `close`, `random` |
 | `effects` | `soft` | `clean`, `soft`, `radiant`, `random` |
 | `brightness` | `balanced` | `dim`, `balanced`, `bright`, `random` |
+| `progression` | `campaign` | `campaign`, `shuffle`, `single`, `random` |
+| `level_length` | `minute` | `short`, `minute`, `long`, `random` |
+| `food_goal` | `twelve` | `six`, `twelve`, `twenty`, `random` |
+| `food` | `normal` | `sparse`, `normal`, `plentiful`, `random` |
+| `growth` | `classic` | `gentle`, `classic`, `long`, `random` |
+| `surface` | `slate` | `slate`, `obsidian`, `porcelain`, `walnut`, `random` |
+| `grid` | `dots` | `none`, `dots`, `lines`, `random` |
+| `body` | `ceramic` | `ceramic`, `chrome`, `glass`, `random` |
 | `randomize_all` | `false` | `false`, `true` |
 
 Relaxed, Steady and Brisk advance gameplay at 5, 8 and 12 steps/s; rendering interpolates between steps. Solo, Duet and Trio create one, two or three snakes. Wide, Standard and Close use 56x30, 48x26 and 38x22 cells, scaled to the actual native view. Stages change obstacles. Effects adjust ambient particles and food/collision effects. Lighting scales scene brightness to 0.58, 0.84 or 1.0.
 
-A per-option Random choice is resolved at scene start; Random stage is chosen again each round. Randomize all on start overrides all seven choices for that instance without replacing their stored values. The continuous AI seeks food and space but is allowed to collide and recover; it is not an unbeatable solver.
+Campaign progresses through all twelve obstacle layouts in order, then starts the sequence again. It starts at Open unless you choose a specific starting stage. A level clears after 6, 12 or 20 foods, or 30, 60 or 120 seconds of gameplay, whichever happens first. A collision retries the current campaign level. Shuffle chooses a fresh random stage after a clear. Single keeps the selected stage; with Random selected it uses Open. Timers measure simulated game time, so interrupted or stalled frames do not skip levels.
+
+Food density places 2, 4 or 7 foods on free cells. Growth adds 1, 3 or 5 cells per food. Ceramic, Chrome and Glass change body reflections. Slate, Obsidian, Porcelain and Walnut change the textured surface. Board markings can be hidden, dotted or lined. The board stays fixed while the snakes travel through it.
+
+A per-option Random choice is resolved at scene start. Randomize all on start overrides the fifteen choices for that instance without replacing stored values. The continuous AI seeks food and space and can collide and recover. Existing settings retain their values through an upgrade. New options use the defaults above.
 
 ## Local provider
 

@@ -1,5 +1,13 @@
 # Native verification
 
+## Version 1.1.0
+
+The signed 1.1.0/code 4 runtime was reviewed on the Google TV API 34 emulator at 1920 by 1080. Its APK SHA-256 was `c46268ff1a52cb3a9b190b656b54d56e4c86307ed4c42169bcbd3af54280e71b`. Settings, the expanded sixteen-setting provider, default motion and the Weave layout were checked. The Pillars campaign moved to Bridges during a 35-second native Preview. Saved settings were restored after the alternate-stage checks. Native captures are in the [gallery](screenshots.md). The final resource-only rebuild adds its native preview JPEG and retains identical executable DEX bytes.
+
+Gameplay and options tests pass 241,821 assertions with 252 of 252 executable lines and 250 of 250 branches covered. They include a complete autonomous twelve-stage campaign under default rules, ordered progression, timed clears, food quotas, collision retries, obstacle spawn patterns, growth and food settings. Installer line and branch coverage remains 100 percent. Java formatting, Ruff, ShellCheck, local docs/provenance, browser gallery checks and signed artifact identity/offline checks pass.
+
+Physical Fire TV performance, automatic idle Dream activation, reboot and thermal endurance were not remeasured for 1.1.0. The historical evidence below applies to 1.0.0 and its candidates. Emulator motion and restored values are separate from physical-device behavior.
+
 ## Physical reviewed runtime
 
 The exact matte code 2 APK was installed on one physical Amazon AFTDEC012E, Android 11/API 30, with an actual 1920x1080 native view/surface. SHA-256: `7a91934b61956165384e56ff0637ce4d720e032604d9e2e12a00745988c03f4b`. The game, options, scene renderer, provider, Dream and Preview source and class bytecode are identical in production code 3. Final code 3 metadata/settings/credits checks are recorded separately below.

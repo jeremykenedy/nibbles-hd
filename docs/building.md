@@ -14,11 +14,11 @@ git diff --check
 
 CI runs this same sequence on Ubuntu with pinned checkout/Java/Python action commits, plus a local Gitleaks 8.30.1 source-history scan. Java formatter and JaCoCo downloads have pinned SHA-256 values. Python tools have fixed versions. CI never receives the production key and only builds an unsigned review APK. No external rating service is configured or claimed.
 
-`bash build.sh` signs locally. The unique production key and password file are outside Git; preserve them for updates. The build refuses a missing key paired with an existing password file. Do not generate a replacement for a published identity. The release package is `com.jeremykenedy.nibbleshd`, version 1.0.0/code 3, min API 23 and target 36.
+`bash build.sh` signs locally. The unique production key and password file are outside Git; preserve them for updates. The build refuses a missing key paired with an existing password file. Do not generate a replacement for a published identity. The release package is `com.jeremykenedy.nibbleshd`, version 1.1.0/code 4, min API 23 and target 36.
 
 ## Coverage boundary
 
-JaCoCo includes every executable line/branch in the owned Android-free `NibblesGame`, its Snake class and `NibblesOptions`, with 100% line/branch gates and no partial class exclusions. Tests cover food placement/growth, simultaneous collision semantics, safe departing tails, stage resets, full boards, route safety, invalid input and multi-seed autonomous progression. The deterministic simulation consumes 503 food items and enters seven collision/recovery rounds.
+JaCoCo includes every executable line/branch in the owned Android-free `NibblesGame`, its Snake class and `NibblesOptions`, with 100% line/branch gates and no partial class exclusions. Tests cover food placement/growth, simultaneous collision semantics, safe departing tails, stage resets, full boards, route safety, invalid input, complete twelve-stage campaigns and multi-seed autonomous progression. The deterministic simulation consumes 503 food items and enters seven collision/recovery rounds.
 
 Python coverage includes all of `install.py`, requiring 100%, including line and branch outcomes. Tests cover trusted release paths/redirects, malformed metadata, byte limits, checksum failures, private temporary files, ADB/device selection, cancellation, install/update, removal confirmation and cleanup after failure. ADB/HTTP are mocked in host tests; native install/update evidence is separate.
 

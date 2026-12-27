@@ -14,6 +14,7 @@ public final class NibblesTest {
     collisions();
     resetAndPlacement();
     autonomousRoutes();
+    campaignProgression();
     System.out.println("Nibbles behavioral tests passed: " + assertions + " assertions");
   }
 
@@ -183,7 +184,7 @@ public final class NibblesTest {
   }
 
   private static void resetAndPlacement() {
-    for (int stage = -1; stage <= 2; stage++) {
+    for (int stage = -1; stage < NibblesGame.STAGES; stage++) {
       NibblesGame game = new NibblesGame(24, 18, 3, stage, new Random(18));
       for (int round = 0; round < 8; round++) {
         HashSet<Integer> occupied = new HashSet<Integer>();
@@ -229,7 +230,55 @@ public final class NibblesTest {
     rejects(() -> new NibblesGame(24, 18, 0, 0, new Random()));
     rejects(() -> new NibblesGame(24, 18, 4, 0, new Random()));
     rejects(() -> new NibblesGame(24, 18, 1, -2, new Random()));
-    rejects(() -> new NibblesGame(24, 18, 1, 3, new Random()));
+    rejects(() -> new NibblesGame(24, 18, 1, 12, new Random()));
+  }
+
+  private static void campaignProgression() {
+    for (int mode = 0; mode < 3; mode++) {
+      NibblesGame campaign = new NibblesGame(38, 22, 3, -1, new Random(4), mode, 6, 3, 1, 7);
+      HashSet<Integer> stages = new HashSet<Integer>();
+      for (int round = 0; round < 36; round++) {
+        stages.add(campaign.stage);
+        int before = campaign.level;
+        for (int step = 0; step < 5 && !campaign.ended; step++) campaign.tick();
+        check(campaign.completed, "A complete timed round advances without a collision");
+        campaign.reset();
+        check(
+            campaign.level == before + 1 && campaign.cleared == campaign.level,
+            "Cleared levels progress the campaign");
+      }
+      check(
+          (mode == 2 ? stages.size() == 1 : mode == 0 ? stages.size() == 12 : stages.size() > 8),
+          "Campaign visits every stage and single stage stays selected");
+      campaign.ended = true;
+      int level = campaign.level;
+      campaign.reset();
+      check(campaign.level == level, "Collision retries the current level");
+    }
+    NibblesGame fullCampaign = new NibblesGame(48, 26, 2, -1, new Random(93), 0, 12, 480, 3, 4);
+    HashSet<Integer> visited = new HashSet<Integer>();
+    for (int step = 0; step < 16000 && fullCampaign.level < 12; step++) {
+      visited.add(fullCampaign.stage);
+      fullCampaign.tick();
+      if (fullCampaign.ended) fullCampaign.reset();
+    }
+    check(
+        fullCampaign.level >= 12 && visited.size() == 12,
+        "Autonomous default rules clear the complete twelve-level campaign");
+    NibblesGame scoring = new NibblesGame(24, 18, 1, 0, new Random(0), 0, 1, 600, 5, 2);
+    scoring.food.clear();
+    scoring.food.add(scoring.cell(9, 3));
+    scoring.advance(new int[] {0});
+    check(scoring.completed && scoring.ended && scoring.eaten == 1, "Food quota completes a level");
+    check(
+        scoring.snakes.get(0).growth == 4 && scoring.food.size() == 2,
+        "Growth and food controls affect play");
+    rejects(() -> new NibblesGame(24, 18, 1, 0, new Random(), -1, 1, 1, 1, 1));
+    rejects(() -> new NibblesGame(24, 18, 1, 0, new Random(), 3, 1, 1, 1, 1));
+    rejects(() -> new NibblesGame(24, 18, 1, 0, new Random(), 0, 0, 1, 1, 1));
+    rejects(() -> new NibblesGame(24, 18, 1, 0, new Random(), 0, 1, 0, 1, 1));
+    rejects(() -> new NibblesGame(24, 18, 1, 0, new Random(), 0, 1, 1, 0, 1));
+    rejects(() -> new NibblesGame(24, 18, 1, 0, new Random(), 0, 1, 1, 1, 0));
   }
 
   private static void autonomousRoutes() {

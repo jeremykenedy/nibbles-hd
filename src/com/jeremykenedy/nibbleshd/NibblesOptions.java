@@ -7,13 +7,50 @@ public final class NibblesOptions {
     {"speed", "Game speed", "steady", "relaxed", "steady", "brisk"},
     {"snakes", "Snakes", "duet", "solo", "duet", "trio"},
     {"palette", "Palette", "mineral", "mineral", "citrus", "tide", "orchid"},
-    {"stage", "Stage", "random", "open", "islands", "channels"},
+    {
+      "stage",
+      "Starting stage",
+      "random",
+      "open",
+      "islands",
+      "channels",
+      "crossroads",
+      "pillars",
+      "bridges",
+      "courtyard",
+      "slalom",
+      "gates",
+      "garden",
+      "gallery",
+      "weave"
+    },
     {"board", "Board scale", "standard", "wide", "standard", "close"},
     {"effects", "Effects", "soft", "clean", "soft", "radiant"},
-    {"brightness", "Lighting", "balanced", "dim", "balanced", "bright"}
+    {"brightness", "Lighting", "balanced", "dim", "balanced", "bright"},
+    {"progression", "Level progression", "campaign", "campaign", "shuffle", "single"},
+    {"level_length", "Level duration", "minute", "short", "minute", "long"},
+    {"food_goal", "Food to clear level", "twelve", "six", "twelve", "twenty"},
+    {"food", "Food density", "normal", "sparse", "normal", "plentiful"},
+    {"growth", "Growth per food", "classic", "gentle", "classic", "long"},
+    {"surface", "Board surface", "slate", "slate", "obsidian", "porcelain", "walnut"},
+    {"grid", "Board markings", "dots", "none", "dots", "lines"},
+    {"body", "Snake material", "ceramic", "ceramic", "chrome", "glass"}
   };
 
-  public final int snakeCount, palette, stage, columns, rows, effects;
+  public final int snakeCount,
+      palette,
+      stage,
+      columns,
+      rows,
+      effects,
+      progression,
+      maxTicks,
+      goal,
+      foodCount,
+      growth,
+      surface,
+      grid,
+      material;
   public final float stepsPerSecond, brightness;
 
   public NibblesOptions(String[] values, Random random, boolean randomize) {
@@ -33,6 +70,14 @@ public final class NibblesOptions {
     rows = new int[] {30, 26, 22}[selected[4]];
     effects = selected[5];
     brightness = new float[] {.58f, .84f, 1.0f}[selected[6]];
+    progression = selected[7];
+    maxTicks = (int) (stepsPerSecond * new int[] {30, 60, 120}[selected[8]]);
+    goal = new int[] {6, 12, 20}[selected[9]];
+    foodCount = new int[] {2, 4, 7}[selected[10]];
+    growth = new int[] {1, 3, 5}[selected[11]];
+    surface = selected[12];
+    grid = selected[13];
+    material = selected[14];
   }
 
   public static int row(String key) {

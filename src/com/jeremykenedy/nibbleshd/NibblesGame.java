@@ -21,18 +21,49 @@ public final class NibblesGame {
   public final ArrayList<Integer> food = new ArrayList<Integer>();
   public final boolean[] walls;
   public final Random random;
-  public int round, ticks, stage;
+  public static final int STAGES = 12;
+  public int round, ticks, stage, level, cleared, eaten;
+  public boolean completed;
   public boolean ended;
-  private final int stageChoice;
+  private final int stageChoice, progression, goal, maxTicks, growth, foodCount;
   private final boolean[] occupied;
   private final int[] queue, distances, available;
 
   public NibblesGame(int columns, int rows, int count, int stage, Random random) {
-    if (columns < 24 || rows < 16 || count < 1 || count > 3 || stage < -1 || stage > 2)
-      throw new IllegalArgumentException("Unsupported board");
+    this(columns, rows, count, stage, random, 1, 1000, 1600, 3, count + 2);
+  }
+
+  public NibblesGame(
+      int columns,
+      int rows,
+      int count,
+      int stage,
+      Random random,
+      int progression,
+      int goal,
+      int maxTicks,
+      int growth,
+      int foodCount) {
+    if (columns < 24
+        || rows < 16
+        || count < 1
+        || count > 3
+        || stage < -1
+        || stage >= STAGES
+        || progression < 0
+        || progression > 2
+        || goal < 1
+        || maxTicks < 1
+        || growth < 1
+        || foodCount < 1) throw new IllegalArgumentException("Unsupported board");
     this.columns = columns;
     this.rows = rows;
     this.stageChoice = stage;
+    this.progression = progression;
+    this.goal = goal;
+    this.maxTicks = maxTicks;
+    this.growth = growth;
+    this.foodCount = foodCount;
     this.random = random;
     walls = new boolean[columns * rows];
     occupied = new boolean[walls.length];
@@ -53,10 +84,21 @@ public final class NibblesGame {
   }
 
   public void reset() {
+    if (completed) {
+      cleared++;
+      level++;
+    }
     round++;
     ticks = 0;
+    eaten = 0;
+    completed = false;
     ended = false;
-    stage = stageChoice < 0 ? random.nextInt(3) : stageChoice;
+    stage =
+        progression == 0
+            ? ((stageChoice < 0 ? 0 : stageChoice) + level) % STAGES
+            : progression == 1 && stageChoice < 0
+                ? random.nextInt(STAGES)
+                : Math.max(0, stageChoice);
     Arrays.fill(walls, false);
     if (stage == 1) {
       block(columns / 3 - 1, rows / 3 - 1, 3, 3);
@@ -66,6 +108,38 @@ public final class NibblesGame {
     } else if (stage == 2) {
       block(columns / 3, rows / 3, 2, rows / 3);
       block(columns * 2 / 3, rows / 3, 2, rows / 3);
+    } else if (stage == 3) {
+      block(columns / 2 - 1, rows / 4, 2, rows / 2);
+      block(columns / 4, rows / 2 - 1, columns / 2, 2);
+    } else if (stage == 4) {
+      for (int x = 10; x < columns - 5; x += 7) block(x, 6, 2, rows - 12);
+    } else if (stage == 5) {
+      block(columns / 4, rows / 3, columns / 4, 2);
+      block(columns / 2, rows * 2 / 3, columns / 4, 2);
+    } else if (stage == 6) {
+      block(columns / 3, rows / 3, columns / 3, 1);
+      block(columns / 3, rows * 2 / 3, columns / 3, 1);
+      block(columns / 3, rows / 3, 1, rows / 6);
+      block(columns * 2 / 3, rows / 2, 1, rows / 6);
+    } else if (stage == 7) {
+      for (int y = 6; y < rows - 5; y += 5)
+        block(y % 2 == 0 ? 5 : columns / 2, y, columns / 2 - 5, 1);
+    } else if (stage == 8) {
+      block(columns / 2, 5, 1, rows / 3);
+      block(columns / 2, rows * 2 / 3, 1, rows / 3 - 3);
+      block(4, rows / 2, columns / 3 - 4, 1);
+      block(columns * 2 / 3, rows / 2, columns / 3 - 4, 1);
+    } else if (stage == 9) {
+      for (int x = 9; x < columns - 4; x += 7)
+        for (int y = 6; y < rows - 4; y += 6) block(x, y, 2, 2);
+    } else if (stage == 10) {
+      block(6, 6, columns - 12, 1);
+      block(6, rows - 7, columns - 12, 1);
+      block(6, 6, 1, rows / 2 - 7);
+      block(columns - 7, rows / 2 + 2, 1, rows / 2 - 8);
+    } else if (stage == 11) {
+      for (int x = 8; x < columns - 5; x += 8)
+        block(x, 5 + (x / 8 % 2) * (rows / 4), 1, rows / 2 - 4);
     }
     for (int i = 0; i < snakes.size(); i++) {
       Snake snake = snakes.get(i);
@@ -75,6 +149,7 @@ public final class NibblesGame {
       int headX = i == 1 ? columns - 9 : i == 2 ? Math.min(8, columns / 3 - 2) : 8;
       int y = i == 0 ? 3 : i == 1 ? rows - 4 : rows / 2;
       for (int j = 0; j < 7; j++) snake.body.add(cell(headX - DX[snake.direction] * j, y));
+      for (int j = -2; j < 7; j++) walls[cell(headX - DX[snake.direction] * j, y)] = false;
       snake.previous.addAll(snake.body);
       snake.growth = 0;
       snake.eaten = 0;
@@ -123,7 +198,8 @@ public final class NibblesGame {
       snake.direction = directions[i];
       boolean ate = food.remove(Integer.valueOf(heads[i]));
       if (ate) {
-        snake.growth += 3;
+        snake.growth += growth;
+        eaten++;
         snake.eaten++;
       }
       snake.body.add(0, heads[i]);
@@ -132,7 +208,8 @@ public final class NibblesGame {
     }
     ticks++;
     replenish();
-    if (ticks >= 1600 || food.isEmpty()) ended = true;
+    completed = ticks >= maxTicks || eaten >= goal || food.isEmpty();
+    if (completed) ended = true;
   }
 
   public boolean safe(int snakeIndex, int target) {
@@ -215,7 +292,7 @@ public final class NibblesGame {
     int count = 0;
     for (int cell = 0; cell < occupied.length; cell++)
       if (!occupied[cell]) available[count++] = cell;
-    while (food.size() < snakes.size() + 2 && count > 0) {
+    while (food.size() < foodCount && count > 0) {
       int choice = random.nextInt(count);
       food.add(available[choice]);
       available[choice] = available[--count];
